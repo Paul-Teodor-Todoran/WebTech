@@ -1,0 +1,61 @@
+.carousel-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0;
+    text-align: center;
+}
+
+.carousel-view {
+    width: 100%;
+    max-width: 800px;
+    height: 450px;
+    overflow: hidden; /* Ascunde partea care depaseste containerul */
+    border: 3px solid #29363e;
+    border-radius: 10px;
+    background-color: #fff;
+}
+
+.carousel-view img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.carousel-view:hover img {
+    transform: scale(1.03);
+}
+
+.carousel-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.carousel-controls button {
+    border: none;
+    cursor: pointer;
+    font: inherit;
+}
+
+.carousel-controls button:focus-visible {
+    outline: 2px solid #d19b22;
+    outline-offset: 4px;
+}
+
+@media (max-width: 750px) {
+    .carousel-view {
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carousel-view img {
+        transition: none;
+    }
+}

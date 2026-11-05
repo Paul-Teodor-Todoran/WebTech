@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie - Comunitatea de Tehnologii Web 2025</title>
+    <link rel="stylesheet" href="../CSS/home_style.css">
+    <link rel="stylesheet" href="../CSS/galerie.css">
+    <link rel="stylesheet" href="../CSS/cursor.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Galeria comunității</h1>
+            <nav aria-label="Navigare principală">
+                <a href="home.html">Acasă</a>
+                <a href="home.html#tehnologii">Tehnologii</a>
+                <a href="universities.html">Facultăți</a>
+                <a href="chatbot.html">ChatBot</a>
+                <a href="galerie.html" aria-current="page">Galerie</a>
+                <a href="login.html">Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <!-- Container principal pentru carusel -->
+        <section class="carousel-container" aria-label="Galerie de fotografii universitare" aria-roledescription="carusel">
+            <h2>Universități din România</h2>
+            <p>Descoperă universitățile din galeria comunității.</p>
+            <!-- Container pentru imaginea mare -->
+            <div class="carousel-view">
+                <img id="carousel-image" src="../MEDIA/UVT.jpg" alt="Universitatea de Vest din Timișoara (UVT)">
+            </div>
+            <p id="carousel-caption">Universitatea de Vest din Timișoara (UVT)</p>
+            <p id="carousel-status">Imaginea 1 din 4</p>
+            <div class="carousel-controls">
+                <button type="button" class="btn" id="carousel-previous" aria-controls="carousel-image">Înapoi</button>
+                <button type="button" class="btn" id="carousel-pause" aria-controls="carousel-image">Pauză</button>
+                <button type="button" class="btn" id="carousel-next" aria-controls="carousel-image">Înainte</button>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Comunitatea de Tehnologii Web</p>
+            <p><a href="https://www.uvt.ro/">Universitatea de Vest din Timișoara</a> | <a href="https://info.uvt.ro/">Facultatea de Informatică</a></p>
+        </div>
+    </footer>
+    <script src="../JS/galerie.js"></script>
+    <script src="../JS/cursor.js"></script>
+</body>
+</html>

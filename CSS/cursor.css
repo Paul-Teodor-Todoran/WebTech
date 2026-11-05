@@ -1,0 +1,27 @@
+#cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: hsl(0, 100%, 50%);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    z-index: 9999;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    visibility: hidden;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    body:has(#cursor),
+    body:has(#cursor) * {
+        cursor: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none) {
+    #cursor {
+        display: none;
+    }
+}

@@ -1,0 +1,86 @@
+"use strict";
+// Imagini locale din folderul ../MEDIA.
+const images = [
+    "../MEDIA/UVT.jpg",
+    "../MEDIA/UBB.jpg",
+    "../MEDIA/UPB.jpeg",
+    "../MEDIA/UPT.jpg"
+];
+const descriptions = [
+    "Universitatea de Vest din Timișoara (UVT)",
+    "Universitatea Babeș-Bolyai (UBB)",
+    "Universitatea Politehnica din București (UPB)",
+    "Universitatea Politehnica Timișoara (UPT)"
+];
+const mainImage = document.getElementById("carousel-image");
+const imageStatus = document.getElementById("carousel-status");
+const imageCaption = document.getElementById("carousel-caption");
+const previousButton = document.getElementById("carousel-previous");
+const nextButton = document.getElementById("carousel-next");
+const pauseButton = document.getElementById("carousel-pause");
+if (!mainImage || !imageStatus || !imageCaption || !previousButton || !nextButton || !pauseButton) {
+    throw new Error("Lipsesc elementele necesare caruselului din galerie.");
+}
+let currentIndex = 0;
+let intervalId = null;
+const galleryReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let paused = galleryReducedMotion.matches;
+let imageAnimation = null;
+// Pasul 12: animeaza fotografia la incarcare folosind TypeScript.
+mainImage.addEventListener("load", () => {
+    if (imageAnimation !== null) {
+        imageAnimation.cancel();
+    }
+    if (!galleryReducedMotion.matches) {
+        imageAnimation = mainImage.animate([
+            { opacity: 0, transform: "translateX(24px)" },
+            { opacity: 1, transform: "translateX(0)" }
+        ], {
+            duration: 500,
+            easing: "ease-out"
+        });
+    }
+});
+function showImage(index) {
+    currentIndex = (index + images.length) % images.length;
+    mainImage.src = images[currentIndex];
+    mainImage.alt = descriptions[currentIndex];
+    imageCaption.textContent = descriptions[currentIndex];
+    imageStatus.textContent = `Imaginea ${currentIndex + 1} din ${images.length}`;
+}
+function showNextImage() {
+    showImage(currentIndex + 1);
+}
+// Slider automat la 3 secunde, cu posibilitatea de a opri animatia.
+function updateSlideshow() {
+    if (intervalId !== null) {
+        window.clearInterval(intervalId);
+        intervalId = null;
+    }
+    if (!paused && !document.hidden) {
+        intervalId = window.setInterval(showNextImage, 3000);
+    }
+    pauseButton.textContent = paused ? "Pornește" : "Pauză";
+}
+previousButton.addEventListener("click", () => {
+    showImage(currentIndex - 1);
+    updateSlideshow();
+});
+nextButton.addEventListener("click", () => {
+    showNextImage();
+    updateSlideshow();
+});
+pauseButton.addEventListener("click", () => {
+    paused = !paused;
+    updateSlideshow();
+});
+galleryReducedMotion.addEventListener("change", () => {
+    if (imageAnimation !== null) {
+        imageAnimation.cancel();
+    }
+    paused = galleryReducedMotion.matches;
+    updateSlideshow();
+});
+document.addEventListener("visibilitychange", updateSlideshow);
+showImage(currentIndex);
+updateSlideshow();
