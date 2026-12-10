@@ -1,4 +1,4 @@
-# Web Technologies - Labs 8 and 9
+# Web Technologies - Labs 8, 9, and 10
 
 The existing community portal is now served by Django. The project is `demo`,
 and the application is `myapp`, matching the lab handout.
@@ -182,3 +182,93 @@ scenarios above passed. A final integration check loaded the actual Django page
 and compiled script, searched both live APIs for `web accessibility`, rendered
 12 cards from GitHub and Crossref, and saved the query. These checks do not replace
 a manual visual inspection.
+
+## Lab 10 - database-backed review CRUD
+
+Open `/home/` and use **Lasă o recenzie** in the **Recenziile comunității**
+section. Submit an email, a rating from 1 to 5, and a comment. The saved review
+appears on the home page, newest first, with its submission date. Each review has
+**Editează** and **Șterge** links. Editing uses a prefilled form and preserves the
+original submission date. The delete link opens a confirmation page; **Anulează**
+returns home without changing the review. Only submitting the delete form removes
+the record.
+
+Apply the committed migration before running the updated app:
+
+```powershell
+.\.venv\Scripts\python.exe demo/manage.py migrate
+.\.venv\Scripts\python.exe demo/manage.py runserver
+```
+
+| URL | Route name | Purpose |
+| --- | --- | --- |
+| `/home/` | `home` | Display reviews and their action links |
+| `/submit-review/` | `submit_review` | GET form; POST validates and creates a review |
+| `/update-review/<review_id>/` | `update_review` | GET prefilled form; POST validates and updates the same review |
+| `/delete-review/<review_id>/` | `delete_review` | GET confirmation; POST deletes the selected review |
+
+### Lab 10 steps completed
+
+1. Started the existing app and verified `/home/` and `/resources/` returned HTTP 200.
+2. Added `Review` with the handout's `email`, `rating` (1–5 choices), `comment`,
+   and `date` (`auto_now_add=True`) fields.
+3. Ran `makemigrations myapp` and `migrate`; committed `0001_initial.py`.
+4. Added `forms.py` with `ReviewForm`, a ModelForm exposing only email, rating,
+   and comment.
+5. Updated `home` to query reviews in descending date order and added the
+   `submit_review` view with validation and redirect after success.
+6. Added the review list, empty state, and create link to the existing home page.
+7. Created `html/submit_review.html` with a POST form, CSRF token, and `form.as_p`.
+8. Registered `submit-review/` with the exact route name from the handout.
+9. Ran the server and verified a real HTTP form submission was saved to SQLite
+   and displayed on the home page before proceeding.
+10. Added the model's `update_review(email, rating, comment)` method.
+11. Added `update_review` using `get_object_or_404` and `ReviewForm(instance=review)`.
+12. Created `html/update_review.html` with CSRF and the prefilled form.
+13. Registered `update-review/<int:review_id>/`.
+14. Added an edit link for each home-page review.
+15. Ran the server and verified a real HTTP edit updated the same row, appeared
+    on home, and preserved the original date.
+16. Added the model's `delete_review()` method.
+17. Added a delete view that only deletes on POST and redirects home.
+18. Created `html/delete_review.html` with review details, a CSRF-protected
+    confirmation form, and a cancel link.
+19. Registered `delete-review/<int:review_id>/`.
+20. Added a delete link beside each edit link.
+21. Ran the server and verified GET did not delete, while the subsequent POST
+    removed only the temporary test review. The temporary record was cleaned up.
+22. Added shared review styling for the edited home page and forms, plus dedicated
+    CSS files for submit/update/delete pages. The three pages share
+    `html/review_base.html` for consistent navigation and layout.
+
+The handout contains example references to `Post`, `index.html`, and `myblog`.
+This repository has no Post model and uses `demo` and `html/home.html`, so those
+names were adapted to the existing application. All review templates consistently
+live in `myapp/templates/html/`.
+
+Form validation rejects invalid emails, missing comments, and ratings outside 1–5.
+Invalid forms retain the submitted values and display field errors without saving
+changes. Django escapes review text in the templates. All three POST actions
+require CSRF tokens, unknown review IDs return 404, and unsupported HTTP methods
+return 405. As in the handout, reviews are shared: there is no login/ownership
+restriction on editing or deletion. The submission form explains that email and
+comment will be displayed publicly within the portal.
+
+### Lab 10 validation
+
+```powershell
+.\.venv\Scripts\python.exe demo/manage.py test myapp
+.\.venv\Scripts\python.exe demo/manage.py makemigrations --check --dry-run
+npm run build:ts
+npm run test:ui
+```
+
+The 21 Django tests cover existing pages/assets and the review lifecycle, newest
+first ordering, model helpers, invalid forms, escaped comments, missing IDs,
+CSRF enforcement, GET confirmation behavior, and preservation of other reviews.
+The existing 11 API DOM tests also pass. TestCase uses a separate temporary test
+database. A separate live HTTP smoke check exercised real CSRF-protected create,
+update, and delete requests against the development server and local SQLite file.
+The SQLite database remains ignored; the migration is tracked so a fresh clone
+can create the same table. Manual visual/browser inspection remains unverified
+because browser automation is unavailable in this environment.

@@ -1,0 +1,19 @@
+{% extends 'html/review_base.html' %}
+{% load static %}
+{% block title %}Șterge recenzia{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'CSS/delete_review_style.css' %}">{% endblock %}
+{% block content %}
+    <h2 id="review-page-title">Șterge recenzia</h2>
+    <p class="review-intro">Sigur vrei să ștergi recenzia trimisă de <strong>{{ review.email }}</strong>?</p>
+    <div class="review-preview">
+        <p class="review-rating">Notă: {{ review.rating }} / 5</p>
+        <p class="review-comment">{{ review.comment }}</p>
+    </div>
+    <form method="post" action="{% url 'delete_review' review.id %}" class="review-form">
+        {% csrf_token %}
+        <div class="review-actions">
+            <button type="submit" class="btn danger">Șterge recenzia</button>
+            <a href="{% url 'home' %}">Anulează</a>
+        </div>
+    </form>
+{% endblock %}

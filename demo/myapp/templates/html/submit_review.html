@@ -1,0 +1,16 @@
+{% extends 'html/review_base.html' %}
+{% load static %}
+{% block title %}Lasă o recenzie{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'CSS/submit_review_style.css' %}">{% endblock %}
+{% block content %}
+    <h2 id="review-page-title">Lasă o recenzie</h2>
+    <p class="review-intro">Cum ți se pare comunitatea? Emailul, nota și comentariul vor apărea pe pagina principală.</p>
+    <form method="post" action="{% url 'submit_review' %}" class="review-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="review-actions">
+            <button type="submit" class="btn">Trimite recenzia</button>
+            <a href="{% url 'home' %}">Înapoi la pagina principală</a>
+        </div>
+    </form>
+{% endblock %}

@@ -1,0 +1,5 @@
+.review-panel { border-top: 4px solid #a12020; }
+.review-preview { border-left: 3px solid #d5dce1; padding-left: 16px; }
+.review-preview p + p { margin-top: 12px; }
+.btn.danger { background: #a12020; color: white; }
+.btn.danger:hover { background: #7e1919; }

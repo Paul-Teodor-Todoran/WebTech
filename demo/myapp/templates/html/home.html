@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Comunitatea de Tehnologii Web 2025</title>
     <link rel="stylesheet" href="{% static 'CSS/home_style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/reviews_style.css' %}">
     <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
 </head>
 <body>
@@ -40,6 +41,28 @@
                 <p>Interacționează cu ChatBot-ul nostru pentru a primi răspunsuri rapide.</p>
                 <a href="{% url 'chatbot' %}" class="btn">Vezi mai mult</a>
             </article>
+        </section>
+        <section class="reviews-section" id="reviews" aria-labelledby="reviews-title">
+            <div class="reviews-heading">
+                <h2 id="reviews-title">Recenziile comunității</h2>
+                <a href="{% url 'submit_review' %}" class="btn">Lasă o recenzie</a>
+            </div>
+            <ul class="review-list">
+                {% for review in reviews %}
+                <li class="review-card">
+                    <p class="review-author"><strong>{{ review.email }}</strong></p>
+                    <p class="review-date"><time datetime="{{ review.date|date:'c' }}">{{ review.date|date:'d.m.Y H:i' }}</time></p>
+                    <p class="review-rating">Notă: {{ review.rating }} / 5</p>
+                    <p class="review-comment">{{ review.comment }}</p>
+                    <div class="review-actions">
+                        <a href="{% url 'update_review' review.id %}">Editează</a>
+                        <a href="{% url 'delete_review' review.id %}" class="review-delete-link">Șterge</a>
+                    </div>
+                </li>
+                {% empty %}
+                <li class="reviews-empty">Încă nu există recenzii. Spune-ne cum ți se pare comunitatea!</li>
+                {% endfor %}
+            </ul>
         </section>
     </main>
     <footer>
