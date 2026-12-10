@@ -1,17 +1,19 @@
 ﻿<!DOCTYPE html>
 <html lang="ro">
 <head>
+    {% load static %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Înregistrează-te</title>
-    <link rel="stylesheet" href="../CSS/register_style.css">
-    <link rel="stylesheet" href="../CSS/cursor.css">
+    <link rel="stylesheet" href="{% static 'CSS/register_style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
 </head>
 <body>
     <main class="page">
         <section class="card" aria-labelledby="register-title">
             <h1 id="register-title">Înregistrează-te</h1>
             <form class="register-form" action="#" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
                 <div class="row">
                     <label for="username">Nume utilizator</label>
                     <input type="text" id="username" name="username" placeholder="ex: matei02" autocomplete="username" required>
@@ -69,10 +71,10 @@
                     <button type="submit" class="btn primary">Creează cont</button>
                     <button type="reset" class="btn ghost">Resetează</button>
                 </div>
-                <p class="login-link">Ai deja cont? <a href="login.html">Mergi la login</a></p>
+                <p class="login-link">Ai deja cont? <a href="{% url 'login' %}">Mergi la login</a></p>
             </form>
         </section>
     </main>
-    <script src="../JS/cursor.js"></script>
+    <script src="{% static 'JS/cursor.js' %}"></script>
 </body>
 </html>

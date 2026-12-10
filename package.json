@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build:ts": "tsc demo/myapp/static/TS/cursor.ts demo/myapp/static/TS/galerie.ts --target ES2017 --lib DOM,ES2017 --strict --outDir demo/myapp/static/JS",
+    "test": "python demo/manage.py test myapp"
   },
   "repository": {
     "type": "git",
