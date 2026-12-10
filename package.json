@@ -4,8 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build:ts": "tsc demo/myapp/static/TS/cursor.ts demo/myapp/static/TS/galerie.ts --target ES2017 --lib DOM,ES2017 --strict --outDir demo/myapp/static/JS",
-    "test": "python demo/manage.py test myapp"
+    "build:ts": "tsc demo/myapp/static/TS/cursor.ts demo/myapp/static/TS/galerie.ts demo/myapp/static/TS/resources.ts --target ES2017 --lib DOM,ES2017 --strict --outDir demo/myapp/static/JS",
+    "test": "python demo/manage.py test myapp && npm run test:ui",
+    "test:ui": "node --test tests/*.test.cjs"
   },
   "repository": {
     "type": "git",
@@ -20,6 +21,7 @@
   },
   "homepage": "https://github.com/Paul-Teodor-Todoran/WebTech#readme",
   "devDependencies": {
+    "jsdom": "^29.1.1",
     "typescript": "^7.0.2"
   }
 }

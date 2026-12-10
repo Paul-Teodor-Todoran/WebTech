@@ -26,3 +26,7 @@ def chatbot(request):
 
 def galerie(request):
     return render(request, 'html/galerie.html')
+
+
+def resources(request):
+    return render(request, 'html/resources.html')

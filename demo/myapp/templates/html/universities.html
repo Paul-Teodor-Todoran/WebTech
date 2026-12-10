@@ -7,10 +7,12 @@
     <title>Universități din România</title>
     <link rel="stylesheet" href="{% static 'CSS/universities_style.css' %}">
     <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/navigation.css' %}">
 </head>
 <body>
     <div>
         <a href="{% url 'home' %}">Înapoi la pagina principală</a>
+        <nav class="resource-nav" aria-label="Resurse comunitate"><a href="{% url 'resources' %}">Resurse pentru proiecte web</a></nav>
         <h1>Universități din România</h1>
         <label for="q">Filtru (opțional):</label>
         <input id="q" placeholder="caută după nume..." />

@@ -1,0 +1,10 @@
+.resource-nav { margin: 12px 0; text-align: center; }
+.resource-nav a {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 4px;
+    background: #29363e;
+    color: #ffcf5a;
+    font: 14px/1.5 Arial, sans-serif;
+}
+.resource-nav a:focus-visible { outline: 3px solid #e3b23c; outline-offset: 3px; }

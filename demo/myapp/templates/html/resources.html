@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resurse pentru proiecte web</title>
+    <link rel="stylesheet" href="{% static 'CSS/home_style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/resources_style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Resurse pentru proiecte web</h1>
+            <nav aria-label="Navigare principală">
+                <a href="{% url 'home' %}">Acasă</a>
+                <a href="{% url 'home' %}#tehnologii">Tehnologii</a>
+                <a href="{% url 'universities' %}">Facultăți</a>
+                <a href="{% url 'chatbot' %}">ChatBot</a>
+                <a href="{% url 'galerie' %}">Galerie</a>
+                <a href="{% url 'resources' %}" aria-current="page">Resurse</a>
+                <a href="{% url 'login' %}">Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <section class="resource-search" aria-labelledby="search-title">
+            <h2 id="search-title">De la idee la proiect</h2>
+            <p>Găsește proiecte open source pe GitHub și publicații academice prin Crossref.
+                Încearcă „web accessibility”, „django” sau „machine learning”.</p>
+            <form id="searchForm">
+                <div class="search-field">
+                    <label for="queryInput">Subiect</label>
+                    <input id="queryInput" type="search" maxlength="120" placeholder="Ex: web accessibility" autocomplete="off">
+                </div>
+                <div class="search-field">
+                    <label for="sourceInput">Unde cauți?</label>
+                    <select id="sourceInput">
+                        <option value="both">GitHub + Crossref</option>
+                        <option value="github">Proiecte GitHub</option>
+                        <option value="crossref">Publicații Crossref</option>
+                    </select>
+                </div>
+                <button id="searchBtn" type="submit" class="btn">Caută</button>
+                <button id="exportBtn" type="button" class="btn" disabled>Exportă CSV</button>
+            </form>
+            <p class="search-note">Afișăm până la 6 rezultate din fiecare sursă. Ultima căutare reușită se păstrează în acest browser.</p>
+            <p id="status" role="status" aria-live="polite" data-state="idle">Alege un subiect pentru a începe.</p>
+        </section>
+        <div id="results" aria-label="Resurse găsite" aria-busy="false"></div>
+    </main>
+    <footer>
+        <div class="container">
+            <p>Date: <a href="https://github.com/">GitHub</a> și <a href="https://www.crossref.org/">Crossref</a>.</p>
+            <p>Serviciile au limite de utilizare. Dacă o sursă nu răspunde, poți căuta separat în cealaltă.</p>
+        </div>
+    </footer>
+    <script src="{% static 'JS/resources.js' %}"></script>
+    <script src="{% static 'JS/cursor.js' %}"></script>
+</body>
+</html>

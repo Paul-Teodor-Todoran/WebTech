@@ -28,6 +28,7 @@ class PortalTests(SimpleTestCase):
         'universities': ('/universities/', 'universities.html'),
         'chatbot': ('/chatbot/', 'chatbot.html'),
         'galerie': ('/galerie/', 'galerie.html'),
+        'resources': ('/resources/', 'resources.html'),
     }
 
     def test_all_pages_render_and_local_links_resolve(self):
@@ -40,6 +41,7 @@ class PortalTests(SimpleTestCase):
                 html = response.content.decode()
                 self.assertNotIn('{%', html)
                 self.assertNotIn('../', html)
+                self.assertContains(response, f'href="{reverse("resources")}"')
                 parser = PageLinks()
                 parser.feed(html)
                 for link in parser.urls:

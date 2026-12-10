@@ -10,11 +10,13 @@
     <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
     <link rel="stylesheet" href="{% static 'CSS/loading_style.css' %}">
     <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/navigation.css' %}">
 </head>
 <body>
     <div class="loading-container">
         <img src="{% static 'MEDIA/INFO_Asset 10.png' %}" alt="UVT Facultatea de Informatică" class="logo">
         <div class="loader"></div>
+        <nav class="resource-nav" aria-label="Resurse comunitate"><a href="{% url 'resources' %}">Resurse pentru proiecte web</a></nav>
     </div>
     <script src="{% static 'JS/cursor.js' %}"></script>
 </body>

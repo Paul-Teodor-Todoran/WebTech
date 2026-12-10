@@ -18,6 +18,7 @@
                 <a href="{% url 'universities' %}">Facultăți</a>
                 <a href="{% url 'chatbot' %}">ChatBot</a>
                 <a href="{% url 'galerie' %}">Galerie</a>
+                <a href="{% url 'resources' %}">Resurse</a>
                 <a href="{% url 'login' %}">Logout</a>
             </nav>
         </div>
@@ -32,7 +33,7 @@
             <article class="column" id="tehnologii">
                 <h2>Tehnologii relevante</h2>
                 <p>Descoperă cele mai noi tehnologii web și framework-uri folosite în industrie și în educație.</p>
-                <a href="#tehnologii" class="btn">Vezi mai mult</a>
+                <a href="{% url 'resources' %}" class="btn">Explorează resurse</a>
             </article>
             <article class="column" id="chatbot">
                 <h2>ChatBot</h2>

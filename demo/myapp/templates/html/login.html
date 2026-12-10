@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
     <link rel="stylesheet" href="{% static 'CSS/login_style.css' %}">
     <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/navigation.css' %}">
 </head>
 <body>
     <div class="login-container">
@@ -23,6 +24,7 @@
             <p class="register-text">
                 Nu ai cont? <a href="{% url 'register' %}">Înregistrează-te</a>
             </p>
+            <nav class="resource-nav" aria-label="Resurse comunitate"><a href="{% url 'resources' %}">Resurse pentru proiecte web</a></nav>
         </form>
     </div>
     <script src="{% static 'JS/login_js.js' %}"></script>
